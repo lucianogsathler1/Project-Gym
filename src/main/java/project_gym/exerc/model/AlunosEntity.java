@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "alunos")
@@ -17,10 +19,17 @@ public class AlunosEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
     @Column(nullable = false)
-    private BigDecimal nome;
-    @Column(nullable = false)
-    private BigDecimal altura;
-    @Column(name = "percentual_gordura_corporal", nullable = false)
-    private BigDecimal porcentagemGorduraCorporal;
+    private String nome;
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    @OneToOne
+    @JoinColumn(name = "avaliacao_fisica_id")
+    private AvaliacoesFisicasEntity avaliacoesFisicas;
+
+    @OneToMany(mappedBy = "alunos")
+    private Set<TreinosEntity> treinos = new HashSet<>();
+
 }
